@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pr5_Varaxin — Отчёт и инструкция</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --accent: #7c6cf0;
+    --text: #e6e8ee;
+    --muted: #9aa0ad;
+    --code-bg: #12141a;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #3b2f8f, #7c6cf0);
+    padding: 56px 24px;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+  header p { color: #d9d4ff; font-size: 1.05rem; }
+  .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 { font-size: 1.1rem; margin: 18px 0 8px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+    color: #b7a6ff;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  pre code { background: none; border: none; padding: 0; color: #d5d9e2; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+  th { background: var(--code-bg); color: var(--accent); }
+  .badge {
+    display: inline-block;
+    background: rgba(124,108,240,.18);
+    color: #b7a6ff;
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: .85rem;
+    margin: 2px 4px 2px 0;
+  }
+  .warn { border-left: 4px solid #f0a35e; background: rgba(240,163,94,.08); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .ok { border-left: 4px solid #6fdc8c; background: rgba(111,220,140,.08); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .step { display: flex; gap: 14px; margin: 14px 0; }
+  .step-num {
+    min-width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; flex-shrink: 0;
+  }
+  footer { text-align: center; color: var(--muted); padding: 24px; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>pr5_Varaxin — Практическая работа №5</h1>
+  <p>Android-приложение «ИТ-специальности» на Kotlin + Jetpack Compose</p>
+  <p style="margin-top:10px;">
+    <span class="badge">Kotlin</span>
+    <span class="badge">Jetpack Compose</span>
+    <span class="badge">Material 3</span>
+    <span class="badge">Navigation Compose</span>
+  </p>
+</header>
+
+<div class="container">
+
+<section>
+  <h2>1. Описание программы</h2>
+  <p>Мобильное Android-приложение, которое выводит список ИТ-специальностей колледжа. Пользователь может:</p>
+  <ul>
+    <li>просматривать список специальностей в виде карточек;</li>
+    <li>переключать тёмную/светлую тему одной кнопкой в верхней панели;</li>
+    <li>открывать экран с подробностями выбранной специальности (код, описание, срок обучения);</li>
+    <li>с экрана деталей позвонить в приёмную комиссию (номер <code>+7 999 348-56-66</code>) через системное приложение «Телефон»;</li>
+    <li>возвращаться на список кнопкой «Назад».</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. Структура проекта</h2>
+  <pre><code>pr5_Varaxin/
+├── app/
+│   └── src/main/
+│       ├── java/com/example/pr5_varaxin/
+│       │   ├── MainActivity.kt                  # точка входа, запускает Compose + навигацию
+│       │   ├── data/
+│       │   │   ├── Specialty.kt                 # data class специальности
+│       │   │   └── SpecialtyRepository.kt       # хранилище списка специальностей
+│       │   └── ui/
+│       │       ├── navigation/NavGraph.kt       # маршруты: "list" и "detail/{id}"
+│       │       ├── screens/
+│       │       │   ├── ListScreen.kt            # список карточек + переключатель темы
+│       │       │   └── DetailScreen.kt          # детали + кнопка звонка
+│       │       └── theme/                       # тема, цвета, типографика
+│       ├── res/values/strings.xml               # все текстовые строки
+│       └── AndroidManifest.xml                  # регистрация MainActivity
+├── gradle/libs.versions.toml                     # каталог версий зависимостей
+├── app/build.gradle.kts                          # зависимости модуля app
+└── settings.gradle.kts                           # имя проекта: pr5_Varaxin</code></pre>
+</section>
+
+<section>
+  <h2>3. Как запустить программу</h2>
+
+  <h3>3.1. Требования</h3>
+  <ul>
+    <li><b>Android Studio</b> (Giraffe или новее) — рекомендуется последняя стабильная версия;</li>
+    <li>установленный <b>Android SDK</b> (API 34+, в проекте compileSdk = 34 / minSdk = 30 для исходной версии);</li>
+    <li>Java 11 или новее (JDK встроен в Android Studio);</li>
+    <li>устройство: <b>эмулятор Android</b> или реальный смартфон с Android 11+.</li>
+  </ul>
+
+  <h3>3.2. Открытие проекта в Android Studio</h3>
+  <div class="step"><div class="step-num">1</div><div>Распакуйте/склонируйте папку проекта и откройте её в Android Studio: <code>File → Open</code> → выберите папку <code>pr5_Varaxin</code>.</div></div>
+  <div class="step"><div class="step-num">2</div><div>Дождитесь синхронизации Gradle (Android Studio сама скачает нужные версии Gradle, AGP, Kotlin и зависимостей — может занять несколько минут при первом запуске).</div></div>
+  <div class="step"><div class="step-num">3</div><div>Проверьте, что в <code>local.properties</code> указан путь к SDK: <code>sdk.dir=C:\Users\&lt;user&gt;\AppData\Local\Android\Sdk</code> (Android Studio обычно создаёт этот файл автоматически).</div></div>
+
+  <h3>3.3. Запуск на эмуляторе</h3>
+  <div class="step"><div class="step-num">1</div><div>Откройте <code>Tools → Device Manager</code> и создайте виртуальное устройство (например, Pixel 7, API 34).</div></div>
+  <div class="step"><div class="step-num">2</div><div>Нажмите зелёную кнопку <b>Run ▶</b> (или <code>Shift+F10</code>), выбрав эмулятор в списке устройств.</div></div>
+  <div class="step"><div class="step-num">3</div><div>Дождитесь сборки и установки APK — приложение «pr5_Varaxin» появится на экране эмулятора.</div></div>
+
+  <h3>3.4. Запуск на реальном телефоне</h3>
+  <ol>
+    <li>На телефоне включите <b>Режим разработчика</b>: Настройки → О телефоне → 7 раз нажмите «Номер сборки».</li>
+    <li>Включите <b>Отладку по USB</b> (Настройки → Для разработчиков).</li>
+    <li>Подключите телефон кабелем, подтвердите диалог отладки на экране телефона.</li>
+    <li>Выберите телефон в списке устройств Android Studio и нажмите <b>Run ▶</b>.</li>
+  </ol>
+
+  <h3>3.5. Сборка APK из командной строки</h3>
+  <pre><code># Windows
+.\gradlew.bat assembleDebug
+
+# Результат:
+# app\build\outputs\apk\debug\app-debug.apk
+# Этот файл можно скопировать на телефон и установить вручную.</code></pre>
+</section>
+
+<section>
+  <h2>4. Описание работы программы</h2>
+
+  <h3>4.1. Архитектура</h3>
+  <ul>
+    <li><b>Single Activity + Compose Navigation.</b> Вся навигация описана в <code>NavGraph.kt</code>: два маршрута — <code>"list"</code> (стартовый) и <code>"detail/{id}"</code>.</li>
+    <li><b>Данные.</b> Список специальностей хранится в объекте <code>SpecialtyRepository</code> — простая in-memory модель (<code>data class Specialty</code>). Никаких сетевых запросов и баз данных нет.</li>
+    <li><b>UI.</b> Оба экрана построены на Material 3: <code>Scaffold</code> + <code>TopAppBar</code> + <code>LazyColumn</code> (список) и <code>Column</code> с <code>Button</code> (детали).</li>
+  </ul>
+
+  <h3>4.2. Ключевые сценарии</h3>
+  <table>
+    <tr><th>Действие пользователя</th><th>Что происходит в коде</th></tr>
+    <tr><td>Открыть приложение</td><td><code>MainActivity.onCreate</code> → <code>setContent</code> → <code>Pr5_VaraxinTheme</code> → <code>AppNavHost</code> → экран <code>ListScreen</code></td></tr>
+    <tr><td>Нажать иконку луны/солнца</td><td><code>isDark = !isDark</code> → <code>MaterialTheme</code> пересоздаётся с <code>darkColorScheme()</code> / <code>lightColorScheme()</code></td></tr>
+    <tr><td>Нажать на карточку специальности</td><td><code>navController.navigate("detail/${spec.id}")</code> → открывается <code>DetailScreen</code> с параметром id</td></tr>
+    <tr><td>Нажать «Назад» (стрелка)</td><td><code>navController.popBackStack()</code> → возврат к списку</td></tr>
+    <tr><td>Нажать «Позвонить в приёмную комиссию»</td><td><code>Intent(ACTION_DIAL, tel:+7999348566)</code> → открывается приложение «Телефон» с подставленным номером</td></tr>
+  </table>
+
+  <h3>4.3. Использованные технологии</h3>
+  <p>
+    <span class="badge">Kotlin 2.x</span>
+    <span class="badge">Jetpack Compose BOM 2026.02.01</span>
+    <span class="badge">Material 3</span>
+    <span class="badge">Navigation Compose 2.9.8</span>
+    <span class="badge">Material Icons Extended 1.7.8</span>
+    <span class="badge">AGP 9.x</span>
+    <span class="badge">Gradle Version Catalog</span>
+  </p>
+</section>
+
+<section>
+  <h2>5. Возможные проблемы и решения</h2>
+  <div class="warn"><b>«SDK location not found»</b> — укажите путь к Android SDK в <code>local.properties</code> или в <code>File → Project Structure → SDK Location</code>.</div>
+  <div class="warn"><b>Долгая первая сборка / ошибки скачивания</b> — проверьте интернет и VPN/прокси; Gradle скачивает зависимости с google() и mavenCentral().</div>
+  <div class="warn"><b>Эмулятор не запускается</b> — включите виртуализацию (VT-x/AMD-V) в BIOS, выделите ≥ 4 ГБ ОЗУ, используйте образ x86_64.</div>
+  <div class="warn"><b>Кнопка звонка не работает</b> — на эмуляторе может не быть приложения «Телефон»; на реальном устройстве убедитесь, что разрешены исходящие вызовы.</div>
+  <div class="ok"><b>Проверено:</b> проект успешно собирается командой <code>gradlew assembleDebug</code>, APK <code>app-debug.apk</code> (~18 МБ) создаётся в <code>app/build/outputs/apk/debug/</code>.</div>
+</section>
+
+<section>
+  <h2>6. Как изменить содержимое</h2>
+  <ul>
+    <li><b>Добавить специальность</b> — допишите объект <code>Specialty(...)</code> в список <code>specialties</code> в <code>SpecialtyRepository.kt</code> (id должен быть уникальным).</li>
+    <li><b>Изменить номер телефона</b> — поменяйте строку <code>tel:+7999348566</code> в <code>DetailScreen.kt</code> (функция <code>Click</code>).</li>
+    <li><b>Поменять тексты</b> — все пользовательские строки находятся в <code>res/values/strings.xml</code>.</li>
+    <li><b>Добавить новый экран</b> — создайте composable-функцию, зарегистрируйте маршрут в <code>NavGraph.kt</code> и вызывайте <code>navController.navigate("...")</code>.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>pr5_Varaxin · отчёт-гайд · Kotlin + Jetpack Compose · 2026</footer>
+
+</body>
+</html>
